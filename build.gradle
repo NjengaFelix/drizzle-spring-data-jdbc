@@ -1,0 +1,90 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'signing'
+}
+
+group = 'io.github.yourusername'
+version = '1.0.0'
+sourceCompatibility = '17'
+
+java {
+    withJavadocJar()
+    withSourcesJar()
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Provided dependencies (users bring their own versions)
+    compileOnly 'org.springframework:spring-jdbc:6.1.0'
+    compileOnly 'org.springframework.data:spring-data-jdbc:3.2.0'
+    compileOnly 'com.fasterxml.jackson.core:jackson-databind:2.15.3'
+    compileOnly 'com.fasterxml.jackson.core:jackson-annotations:2.15.3'
+    compileOnly 'org.slf4j:slf4j-api:2.0.9'
+
+    // Optional dependencies
+    compileOnly 'jakarta.validation:jakarta.validation-api:3.0.2'
+
+    // Test dependencies
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.1'
+    testImplementation 'org.springframework:spring-test:6.1.0'
+    testImplementation 'org.springframework.data:spring-data-jdbc:3.2.0'
+    testImplementation 'org.mockito:mockito-core:5.7.0'
+    testImplementation 'com.fasterxml.jackson.core:jackson-databind:2.15.3'
+    testImplementation 'org.slf4j:slf4j-simple:2.0.9'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            
+            pom {
+                name = 'Drizzle Filter API'
+                description = 'Type-safe, injection-proof filter interpreter for Spring Boot + PostgreSQL'
+                url = 'https://github.com/yourusername/drizzle-filter-api'
+                
+                licenses {
+                    license {
+                        name = 'MIT License'
+                        url = 'https://opensource.org/licenses/MIT'
+                    }
+                }
+                
+                developers {
+                    developer {
+                        id = 'yourusername'
+                        name = 'Your Name'
+                        email = 'your.email@example.com'
+                    }
+                }
+                
+                scm {
+                    connection = 'scm:git:git://github.com/yourusername/drizzle-filter-api.git'
+                    developerConnection = 'scm:git:ssh://github.com:yourusername/drizzle-filter-api.git'
+                    url = 'https://github.com/yourusername/drizzle-filter-api/tree/main'
+                }
+            }
+        }
+    }
+    
+    repositories {
+        maven {
+            // For local testing
+            name = 'local'
+            url = layout.buildDirectory.dir('repo')
+        }
+    }
+}
+
+signing {
+    // Sign artifacts for Maven Central
+    sign publishing.publications.mavenJava
+}
